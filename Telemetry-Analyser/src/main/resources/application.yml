@@ -1,0 +1,22 @@
+collector:
+  sourceHost: ""     # optional; default resolves hostname
+  fixedRate: 5s
+
+  system:
+    cpuEnabled: true
+    memoryEnabled: true
+    cpuPeriod: 5s
+    memoryPeriod: 5s
+
+  latency:
+    httpEnabled: true
+    httpPeriod: 10s
+    httpTargets:
+      - target: google
+        url: https://www.google.com
+        timeout: 5s
+        retries: 1
+      - target: my-api
+        url: https://api.example.com/health
+        timeout: 3s
+        retries: 0
