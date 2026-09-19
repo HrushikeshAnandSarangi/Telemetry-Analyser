@@ -31,6 +31,8 @@
 		<grpc.version>1.72.0</grpc.version>
 		<protobuf-java.version>4.30.2</protobuf-java.version>
 		<spring-ai.version>1.0.1</spring-ai.version>
+		<test.groups></test.groups>
+		<test.excludedGroups>benchmark</test.excludedGroups>
 		<spring-grpc.version>0.10.0</spring-grpc.version>
 	</properties>
 	<dependencies>
@@ -139,10 +141,29 @@
 				</executions>
 			</plugin>
 			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-surefire-plugin</artifactId>
+				<configuration>
+					<groups>${test.groups}</groups>
+					<excludedGroups>${test.excludedGroups}</excludedGroups>
+				</configuration>
+			</plugin>
+			<plugin>
 				<groupId>org.springframework.boot</groupId>
 				<artifactId>spring-boot-maven-plugin</artifactId>
 			</plugin>
 		</plugins>
 	</build>
+
+	<profiles>
+		<!-- ./mvnw test -Pbenchmark runs only the tests tagged "benchmark" -->
+		<profile>
+			<id>benchmark</id>
+			<properties>
+				<test.groups>benchmark</test.groups>
+				<test.excludedGroups>none</test.excludedGroups>
+			</properties>
+		</profile>
+	</profiles>
 
 </project>
