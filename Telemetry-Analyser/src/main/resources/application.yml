@@ -20,6 +20,16 @@ spring:
         transcription: none
       moderation: none
 
+telemetry:
+  ai:
+    # Off by default. To turn on: set spring.ai.model.chat=openai, provide OPENAI_API_KEY,
+    # and set enabled=true.
+    enabled: false
+    max-requests-per-minute: 20
+    report-interval: 15m
+    report-window: 15m
+    anomaly-z-threshold: 3.0
+
 server:
   port: 8080
 

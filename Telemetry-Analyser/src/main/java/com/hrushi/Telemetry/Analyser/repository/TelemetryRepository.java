@@ -20,6 +20,9 @@ public interface TelemetryRepository extends JpaRepository<TelemetryData, Long> 
 
     TelemetryData findTopByMetricTypeOrderByTimestampDesc(String metricType);
 
+    @Query("SELECT DISTINCT t.metricType FROM TelemetryData t")
+    List<String> findDistinctMetricTypes();
+
     @Modifying
     @Query("DELETE FROM TelemetryData t WHERE t.timestamp < :cutoff")
     int deleteOlderThan(@Param("cutoff") Instant cutoff);
