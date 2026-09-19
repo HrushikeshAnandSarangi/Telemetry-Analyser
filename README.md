@@ -4,23 +4,11 @@ A telemetry monitoring service. It collects system and network metrics, stores t
 
 The AI features are optional and off by default. Without them the service is a plain collector, store and REST API.
 
-## Status
-
-| Area | State |
-| --- | --- |
-| Collectors, storage, REST API, cleanup | Working |
-| gRPC ingest for remote agents | Working |
-| Anomaly detection | Working |
-| Spring AI assistant (ask, explain, health report) | Working, tested with a stub model only |
-| Live WebSocket streaming | Not done, the handler only echoes messages |
-| Desktop client | Not done, still the Vite starter template |
-
 ## Components
 
 | Path | Description |
 | --- | --- |
 | `Telemetry-Analyser/` | Spring Boot 3.5 backend (Java 21, Maven) |
-| `Telemetry-Analyser Desktop/` | Electron, React and TypeScript (Vite) client, work in progress |
 | `BENCHMARKS.md` | Benchmark method and results |
 | `.github/workflows/ci.yml` | Runs the backend tests on every push and pull request |
 
@@ -36,7 +24,6 @@ The AI features are optional and off by default. Without them the service is a p
 
 - JDK 21 or newer
 - PostgreSQL 14 or newer to run the service
-- Node.js 20 or newer for the desktop client
 - An OpenAI API key, only if you enable the AI features
 
 Running the tests needs none of these except the JDK. Tests use in-memory H2 and a stub chat model.
@@ -60,14 +47,6 @@ export DB_PASSWORD='<the-password-you-chose>'
 ```
 
 On Windows PowerShell use `$env:DB_PASSWORD='...'` and `.\mvnw.cmd spring-boot:run`. The server listens on port 8080.
-
-### 3. Desktop client (optional)
-
-```bash
-cd "Telemetry-Analyser Desktop"
-npm install
-npm run dev
-```
 
 ## Configuration
 
@@ -154,11 +133,3 @@ Benchmarks are opt in and are not part of `./mvnw test`:
 ```
 
 Method, caveats and results are in [BENCHMARKS.md](BENCHMARKS.md).
-
-## Roadmap
-
-- Live streaming of new points over WebSocket
-- Real dashboard in the desktop client, including an ask panel
-- Time-range and aggregate endpoints, DTOs instead of entities
-- Benchmarks against PostgreSQL and real model latency once keys are configured
-- Dockerfile and container packaging
