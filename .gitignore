@@ -1,0 +1,5 @@
+# Claude Code local config
+.claude/
+
+# Local planning notes, not committed
+docs/PLAN.md
