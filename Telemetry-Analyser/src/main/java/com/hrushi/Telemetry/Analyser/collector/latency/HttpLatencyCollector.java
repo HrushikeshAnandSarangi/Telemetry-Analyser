@@ -20,7 +20,8 @@ import java.util.List;
 import java.util.Map;
 
 
-@ConditionalOnProperty(prefix = "collector.latency", name = "httpEnabled", havingValue = "true")
+@Component
+@ConditionalOnProperty(prefix = "collector.latency", name = "http-enabled", havingValue = "true")
 public class HttpLatencyCollector implements Collector {
 
     private final Collectorproperties props;

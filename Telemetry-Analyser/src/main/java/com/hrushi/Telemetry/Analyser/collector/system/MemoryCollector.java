@@ -4,9 +4,7 @@ import com.hrushi.Telemetry.Analyser.collector.Collector;
 import com.hrushi.Telemetry.Analyser.collector.support.HostResolver;
 import com.hrushi.Telemetry.Analyser.config.Collectorproperties;
 import com.hrushi.Telemetry.Analyser.model.TelemetryPoint;
-import org.apache.kafka.common.utils.OperatingSystem;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
-import org.springframework.context.annotation.Conditional;
 import org.springframework.stereotype.Component;
 
 import java.lang.management.ManagementFactory;
@@ -17,7 +15,8 @@ import java.util.List;
 import java.util.Map;
 
 
-@ConditionalOnProperty(prefix = "collector.system",name = "memoryEnabled",havingValue = "true",matchIfMissing = true)
+@Component
+@ConditionalOnProperty(prefix = "collector.system",name = "memory-enabled",havingValue = "true",matchIfMissing = true)
 public class MemoryCollector implements Collector {
     private final Collectorproperties props;
     private  final OperatingSystemMXBean osBean;

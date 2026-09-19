@@ -5,6 +5,7 @@ import com.hrushi.Telemetry.Analyser.collector.support.HostResolver;
 import com.hrushi.Telemetry.Analyser.config.Collectorproperties;
 import com.hrushi.Telemetry.Analyser.model.TelemetryPoint;
 import com.sun.management.OperatingSystemMXBean;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Component;
 
@@ -16,18 +17,16 @@ import java.util.Map;
 
 
 
-@ConditionalOnProperty(prefix = "collector.system",name = "cpuEnabled",havingValue = "true",matchIfMissing = true)
+@Component
+@ConditionalOnProperty(prefix = "collector.system",name = "cpu-enabled",havingValue = "true",matchIfMissing = true)
 public class CpuCollector implements Collector {
-    private Collectorproperties props;
-    private OperatingSystemMXBean osBean;
-    private String host;
+    private final Collectorproperties props;
+    private final OperatingSystemMXBean osBean;
+    private final String host;
 
-    public void cpuCollector (Collectorproperties props){
-        this.props=props;
-        this.osBean=(OperatingSystemMXBean) ManagementFactory.getOperatingSystemMXBean();
-        this.host= HostResolver.resolve(props);
-
-
+    @Autowired
+    public CpuCollector(Collectorproperties props) {
+        this(props, (OperatingSystemMXBean) ManagementFactory.getOperatingSystemMXBean(), HostResolver.resolve(props));
     }
 
     public CpuCollector(Collectorproperties props, OperatingSystemMXBean osBean, String host) {

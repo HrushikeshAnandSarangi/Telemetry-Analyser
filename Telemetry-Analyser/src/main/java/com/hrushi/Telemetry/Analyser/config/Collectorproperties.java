@@ -1,17 +1,23 @@
 package com.hrushi.Telemetry.Analyser.config;
 
 import org.springframework.boot.context.properties.ConfigurationProperties;
-import org.springframework.context.annotation.Configuration;
-import org.springframework.stereotype.Component;
 
 import java.time.Duration;
 import java.util.List;
 
-@Component
 @ConfigurationProperties(prefix = "collector")
 public class Collectorproperties {
     private String sourceHost;
     private Duration fixedRate=Duration.ofSeconds(5);
+    private Duration retention=Duration.ofMinutes(30);
+
+    public Duration getRetention() {
+        return retention;
+    }
+
+    public void setRetention(Duration retention) {
+        this.retention = retention;
+    }
 
     public static  class SystemProps{
         private boolean cpuEnabled=true;

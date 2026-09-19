@@ -1,22 +1,44 @@
+spring:
+  application:
+    name: Telemetry-Analyser
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/telemetrydb}
+    username: ${DB_USER:telemetry_user}
+    password: ${DB_PASSWORD:}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  ai:
+    # AI features are off until a provider is configured (Phase 2).
+    model:
+      chat: none
+      embedding: none
+      image: none
+      audio:
+        speech: none
+        transcription: none
+      moderation: none
+
+server:
+  port: 8080
+
 collector:
-  sourceHost: ""     # optional; default resolves hostname
-  fixedRate: 5s
+  source-host: ""     # optional; default resolves hostname
+  fixed-rate: 5s
+  retention: 30m
 
   system:
-    cpuEnabled: true
-    memoryEnabled: true
-    cpuPeriod: 5s
-    memoryPeriod: 5s
+    cpu-enabled: true
+    memory-enabled: true
+    cpu-period: 5s
+    memory-period: 5s
 
   latency:
-    httpEnabled: true
-    httpPeriod: 10s
-    httpTargets:
+    http-enabled: true
+    http-period: 10s
+    http-targets:
       - target: google
         url: https://www.google.com
         timeout: 5s
         retries: 1
-      - target: my-api
-        url: https://api.example.com/health
-        timeout: 3s
-        retries: 0

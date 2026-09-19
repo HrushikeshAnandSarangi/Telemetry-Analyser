@@ -2,20 +2,22 @@ package com.hrushi.Telemetry.Analyser.model;
 
 import jakarta.persistence.*;
 
-import java.time.LocalDateTime;
+import java.time.Instant;
 
 @Entity
-@Table(name = "telemetry_data")
+@Table(name = "telemetry_data", indexes = {
+        @Index(name = "idx_telemetry_metric_ts", columnList = "metricType,timestamp")
+})
 public class TelemetryData {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long Id;
+    private Long id;
 
     @Column(nullable = false)
-    private LocalDateTime timestamp;
+    private Instant timestamp;
 
     @Column(nullable = false)
-    private  String metricType;
+    private String metricType;
 
     @Column(nullable = false)
     private double metricValue;
@@ -23,17 +25,29 @@ public class TelemetryData {
     @Column(nullable = false)
     private String hostname;
 
-    public  TelemetryData(){}
+    @Column(length = 1024)
+    private String labels;
 
-    public TelemetryData(LocalDateTime timestamp,String metricType, Double metricValue,String hostname){
-        this.timestamp=timestamp;
-        this.metricType=metricType;
-        this.metricValue=metricValue;
-        this.hostname=hostname;
+    public TelemetryData() {}
+
+    public TelemetryData(Instant timestamp, String metricType, double metricValue, String hostname, String labels) {
+        this.timestamp = timestamp;
+        this.metricType = metricType;
+        this.metricValue = metricValue;
+        this.hostname = hostname;
+        this.labels = labels;
     }
 
     public Long getId() {
-        return Id;
+        return id;
+    }
+
+    public Instant getTimestamp() {
+        return timestamp;
+    }
+
+    public void setTimestamp(Instant timestamp) {
+        this.timestamp = timestamp;
     }
 
     public String getMetricType() {
@@ -44,27 +58,27 @@ public class TelemetryData {
         this.metricType = metricType;
     }
 
-    public LocalDateTime getTimestamp() {
-        return timestamp;
-    }
-
     public double getMetricValue() {
         return metricValue;
-    }
-
-    public String getHostname() {
-        return hostname;
     }
 
     public void setMetricValue(double metricValue) {
         this.metricValue = metricValue;
     }
 
+    public String getHostname() {
+        return hostname;
+    }
+
     public void setHostname(String hostname) {
         this.hostname = hostname;
     }
 
-    public void setTimestamp(LocalDateTime timestamp) {
-        this.timestamp = timestamp;
+    public String getLabels() {
+        return labels;
+    }
+
+    public void setLabels(String labels) {
+        this.labels = labels;
     }
 }

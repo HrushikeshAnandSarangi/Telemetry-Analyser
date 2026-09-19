@@ -1,0 +1,27 @@
+syntax = "proto3";
+
+package telemetry.v1;
+
+option java_multiple_files = true;
+option java_package = "com.hrushi.Telemetry.Analyser.grpc";
+
+// Lets remote agents push metric points to the analyser.
+service TelemetryIngest {
+  rpc Push(PushRequest) returns (PushResponse);
+}
+
+message Point {
+  int64 ts_epoch_ms = 1;
+  string metric = 2;
+  double value = 3;
+  string source = 4;
+  map<string, string> labels = 5;
+}
+
+message PushRequest {
+  repeated Point points = 1;
+}
+
+message PushResponse {
+  int32 accepted = 1;
+}
